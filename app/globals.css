@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Ledgerlight design tokens
+   Dark is the default theme. Light re-maps the same token names.
+   Every colour, radius, shadow and duration below is used by name only.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: deep ink, cool and slightly green, never pure black. */
+  --ll-ink: #06080b;
+  --ll-shell: #0a0e13;
+  --ll-surface: #0f141b;
+  --ll-surface-2: #141b24;
+  --ll-line: #1e2733;
+  --ll-line-strong: #2c3a4a;
+
+  /* Text. muted and faint both pass WCAG AA on ink, surface and surface-2:
+     muted 7.9 / 7.3 / 6.9, faint 5.6 / 5.1 / 4.8. */
+  --ll-fg: #e8eef6;
+  --ll-muted: #98a4b5;
+  --ll-faint: #7c8899;
+
+  /* Accents */
+  --ll-amber: #ffb454;
+  --ll-ember: #e07b39;
+  --ll-signal: #3ddc97;
+  --ll-alert: #ff5468;
+  --ll-ice: #7cc7e8;
+
+  /* Glow channels (space separated RGB, for rgb(var(--x) / a)) */
+  --ll-amber-rgb: 255 180 84;
+  --ll-signal-rgb: 61 220 151;
+  --ll-alert-rgb: 255 84 104;
+  --ll-ice-rgb: 124 199 232;
+
+  /* Grid + selection */
+  --ll-grid: rgba(255, 255, 255, 0.035);
+  --ll-selection: rgba(255, 180, 84, 0.24);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 520ms;
+
+  /* Radii */
+  --r-1: 8px;
+  --r-2: 12px;
+  --r-3: 18px;
+  --r-4: 26px;
+
+  /* Shadow: a lit top edge, a close drop, then a wide soft fall-off. */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 30px -22px rgba(0, 0, 0, 0.95),
+    0 40px 80px -60px rgba(0, 0, 0, 1);
+  --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.09) inset,
+    0 2px 6px rgba(0, 0, 0, 0.45), 0 26px 60px -32px rgba(0, 0, 0, 0.95),
+    0 60px 120px -80px rgba(0, 0, 0, 1);
+
+  /* Ambient light, top left. Flat panels read as lit surfaces, not stickers. */
+  --ll-halo: radial-gradient(
+      1100px 520px at 12% -12%,
+      rgba(255, 180, 84, 0.1),
+      transparent 62%
+    ),
+    radial-gradient(900px 460px at 100% -6%, rgba(61, 220, 151, 0.055), transparent 64%);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ll-ink: #f6f2ea;
+  --ll-shell: #fbf8f2;
+  --ll-surface: #ffffff;
+  --ll-surface-2: #f2ede4;
+  --ll-line: #e2d9cb;
+  --ll-line-strong: #cdc0ad;
+
+  /* Same AA rule on the warm paper background: muted 5.9 / 6.6 / 5.6,
+     faint 5.0 / 5.6 / 4.8. */
+  --ll-fg: #14181e;
+  --ll-muted: #555e6b;
+  --ll-faint: #606977;
+
+  /* A true orange, not a brown. AA as text on every light surface:
+     5.4 / 4.8 / 4.6. */
+  --ll-amber: #b84600;
+  --ll-ember: #a5420c;
+  --ll-signal: #0f7a52;
+  --ll-alert: #c22b3d;
+  --ll-ice: #1d6f8e;
+
+  --ll-amber-rgb: 184 70 0;
+  --ll-signal-rgb: 15 122 82;
+  --ll-alert-rgb: 194 43 61;
+  --ll-ice-rgb: 29 111 142;
+
+  --ll-grid: rgba(20, 24, 30, 0.045);
+  --ll-selection: rgba(184, 70, 0, 0.16);
+
+  /* Light stays crisp: paper has little glow, the shadow does the lifting. */
+  --ll-halo: radial-gradient(
+      1100px 520px at 12% -12%,
+      rgba(184, 70, 0, 0.05),
+      transparent 62%
+    );
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 1px 2px rgba(70, 52, 24, 0.08), 0 14px 30px -24px rgba(60, 45, 20, 0.5);
+  --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 2px 6px rgba(70, 52, 24, 0.08), 0 26px 54px -30px rgba(60, 45, 20, 0.45);
+}
+
+/* Map tokens to Tailwind utilities: bg-surface, text-muted, border-line, ... */
+@theme inline {
+  --color-ink: var(--ll-ink);
+  --color-shell: var(--ll-shell);
+  --color-surface: var(--ll-surface);
+  --color-surface-2: var(--ll-surface-2);
+  --color-line: var(--ll-line);
+  --color-line-strong: var(--ll-line-strong);
+  --color-fg: var(--ll-fg);
+  --color-muted: var(--ll-muted);
+  --color-faint: var(--ll-faint);
+  --color-amber: var(--ll-amber);
+  --color-ember: var(--ll-ember);
+  --color-signal: var(--ll-signal);
+  --color-alert: var(--ll-alert);
+  --color-ice: var(--ll-ice);
+
+  --font-display: var(--f-display);
+  --font-sans: var(--f-ui);
+  --font-mono: var(--f-mono);
+
+  --radius-1: var(--r-1);
+  --radius-2: var(--r-2);
+  --radius-3: var(--r-3);
+  --radius-4: var(--r-4);
+
+  --ease-out-ll: var(--ease-out);
+  --ease-inout-ll: var(--ease-inout);
+  --ease-spring-ll: var(--ease-spring);
+}
+
+/* --------------------------------- base --------------------------------- */
+
+* {
+  border-color: var(--ll-line);
+}
+
+html {
+  background: var(--ll-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--ll-ink);
+  background-image: var(--ll-halo);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--ll-fg);
+  font-family: var(--f-ui), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ll-selection);
+}
+
+/* Focus is designed, not an afterthought. */
+:focus-visible {
+  outline: 2px solid var(--ll-amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --------------------------------- utils -------------------------------- */
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Large amounts: display face, tabular figures, tight tracking. */
+@utility figure {
+  font-family: var(--f-display), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@utility money {
+  font-family: var(--f-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+@utility card {
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-line);
+  border-radius: var(--r-3);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glass {
+  background: color-mix(in srgb, var(--ll-surface) 76%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ll-line-strong) 70%, transparent);
+  border-radius: var(--r-3);
+  backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow: var(--shadow-card);
+}
+
+@utility grid-bg {
+  background-image: linear-gradient(
+      to right,
+      var(--ll-grid) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--ll-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility glow-amber {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ll-amber) 70%, transparent);
+}
+
+@utility label {
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ll-muted);
+  font-weight: 500;
+}
+
+/* Scrollbars, quietly. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ll-line-strong) transparent;
+}
+
+/* Calm baseline for anyone who asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
